@@ -1,0 +1,85 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: is2backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/studs}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    druid:
+      initial-size: ${DB_POOL_INITIAL_SIZE:5}
+      min-idle: ${DB_POOL_MIN_IDLE:5}
+      max-active: ${DB_POOL_SIZE:30}
+      max-wait: ${DB_POOL_MAX_WAIT:10000}
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      max-evictable-idle-time-millis: 900000
+      validation-query: SELECT 1
+      validation-query-timeout: 5
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      keep-alive: true
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      connection-error-retry-attempts: 2
+      break-after-acquire-failure: false
+      remove-abandoned: true
+      remove-abandoned-timeout: 180
+      log-abandoned: true
+      filters: stat
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      encoding: UTF-8
+  jpa:
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: ${IMPORT_MAX_FILE_SIZE:5MB}
+      max-request-size: ${IMPORT_MAX_FILE_SIZE:5MB}
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 100
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    ru.itmo.is2: ${LOG_LEVEL_APP:INFO}
+    org.eclipse.persistence: ${LOG_LEVEL_ECLIPSELINK:WARN}
+
+app:
+  transaction:
+    max-attempts: ${TX_MAX_ATTEMPTS:10}
+  import:
+    max-records: ${IMPORT_MAX_RECORDS:1000}
+    fault-injection-enabled: ${IMPORT_FAULT_INJECTION_ENABLED:true}
+  cache:
+    logging-enabled: ${L2_CACHE_LOGGING_ENABLED:true}
+    infinispan-config: ${INFINISPAN_CONFIG:infinispan.xml}
+  storage:
+    minio:
+      enabled: ${MINIO_ENABLED:true}
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: ${MINIO_BUCKET:is3-imports}
+      connect-timeout-ms: ${MINIO_CONNECT_TIMEOUT_MS:5000}
+      write-timeout-ms: ${MINIO_WRITE_TIMEOUT_MS:10000}
+      read-timeout-ms: ${MINIO_READ_TIMEOUT_MS:10000}
+  admin:
+    usernames: ${ADMIN_USERNAMES:}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-ttl: ${JWT_ACCESS_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:P7D}
+    cleanup-cron: ${JWT_CLEANUP_CRON:0 0 3 * * *}
+    cookie-secure: ${JWT_COOKIE_SECURE:true}

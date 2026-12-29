@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<infinispan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="urn:infinispan:config:15.0 https://infinispan.org/schemas/infinispan-config-15.0.xsd"
+            xmlns="urn:infinispan:config:15.0">
+
+    <cache-container name="is3-l2-cache" default-cache="default-l2-cache" statistics="true">
+        <jmx enabled="false"/>
+
+        <local-cache-configuration name="entity-cache-template" statistics="true">
+            <encoding media-type="application/x-java-object"/>
+            <locking isolation="READ_COMMITTED" acquire-timeout="10000" concurrency-level="32"/>
+            <transaction mode="NONE"/>
+            <expiration lifespan="600000" max-idle="300000" interval="60000"/>
+            <memory max-count="1000" when-full="REMOVE"/>
+        </local-cache-configuration>
+
+        <local-cache name="default-l2-cache" configuration="entity-cache-template"/>
+
+        <local-cache name="route-cache" configuration="entity-cache-template">
+            <memory max-count="2000" when-full="REMOVE"/>
+            <expiration lifespan="600000" max-idle="300000" interval="60000"/>
+        </local-cache>
+
+        <local-cache name="location-cache" configuration="entity-cache-template">
+            <memory max-count="1000" when-full="REMOVE"/>
+            <expiration lifespan="600000" max-idle="300000" interval="60000"/>
+        </local-cache>
+
+        <local-cache name="coordinates-cache" configuration="entity-cache-template">
+            <memory max-count="1000" when-full="REMOVE"/>
+            <expiration lifespan="600000" max-idle="300000" interval="60000"/>
+        </local-cache>
+
+        <local-cache name="user-cache" configuration="entity-cache-template">
+            <memory max-count="500" when-full="REMOVE"/>
+            <expiration lifespan="900000" max-idle="300000" interval="60000"/>
+        </local-cache>
+
+        <local-cache name="import-operation-cache" configuration="entity-cache-template">
+            <memory max-count="500" when-full="REMOVE"/>
+            <expiration lifespan="300000" max-idle="180000" interval="60000"/>
+        </local-cache>
+    </cache-container>
+</infinispan>
